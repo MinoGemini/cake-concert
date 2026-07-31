@@ -34,6 +34,20 @@
             scroll-snap-align: center;
         }
 
+        /* 가로가 더 넓은 화면(PC): 반쪽 두 장을 나란히 붙여 원본 포스터 한 장으로 */
+        @media (min-aspect-ratio: 1/1) {
+            .slides {
+                overflow-x: hidden;
+                justify-content: center;
+                align-items: center;
+            }
+            .slides img {
+                flex: 0 0 auto;
+                width: min(50%, 64.8vh);  /* 64.8vh = 반쪽 비율 0.704 × 92vh */
+                max-height: none;
+            }
+        }
+
         .support {
             position: fixed;
             left: 50%;
