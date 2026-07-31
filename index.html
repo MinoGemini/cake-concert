@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>케이크 팜플렛</title>
     <style>
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
-            background: #000;
+            background: #211d1a;
         }
 
         .slides {
@@ -29,14 +29,42 @@
             object-fit: contain;
             scroll-snap-align: center;
         }
+
+        .support {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(env(safe-area-inset-bottom) + 22px);
+
+            padding: 15px 30px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: linear-gradient(135deg, #F7DE8C 0%, #F4AC80 100%);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+
+            font-family: "Apple SD Gothic Neo", -apple-system, "Pretendard", "Noto Sans KR", sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            color: #3A2A20;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .support:active {
+            transform: translateX(-50%) translateY(2px) scale(0.98);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+        }
     </style>
 </head>
 <body>
 
     <div class="slides">
-        <img src="./images/2.png" alt="팜플렛 1페이지">
-        <img src="./images/3.png" alt="팜플렛 2페이지">
+        <img src="./images/p1.jpg" alt="팜플렛 1페이지">
+        <img src="./images/p2.jpg" alt="팜플렛 2페이지">
     </div>
+
+    <a class="support" href="./images/support.png">🎂 뒷풀이 후원하기</a>
 
 </body>
 </html>
