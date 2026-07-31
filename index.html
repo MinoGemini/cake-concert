@@ -3,30 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>전체화면 이미지</title>
+    <title>케이크 팜플렛</title>
     <style>
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
-            overflow: hidden; /* 스크롤바 제거 */
+            background: #000;
         }
 
-        .bg-image {
-            /* 사용할 이미지 경로를 아래에 입력하세요 */
-            background-image: url('./images/coming-soon.png');
-
-            /* 전체화면 설정 */
+        .slides {
+            display: flex;
             height: 100%;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .slides::-webkit-scrollbar { display: none; }
+
+        .slides img {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            scroll-snap-align: center;
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-image"></div>
+    <div class="slides">
+        <img src="./images/2.png" alt="팜플렛 1페이지">
+        <img src="./images/3.png" alt="팜플렛 2페이지">
+    </div>
 
 </body>
 </html>
