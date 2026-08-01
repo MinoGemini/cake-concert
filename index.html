@@ -43,24 +43,31 @@
             }
             .slides img {
                 flex: 0 0 auto;
-                width: min(50%, 64.8vh);  /* 64.8vh = 반쪽 비율 0.704 × 92vh */
+                width: min(50%, 61vh);  /* 61vh = 반쪽 비율 0.704 × 87vh, 아래에 버튼 자리 */
                 max-height: none;
             }
         }
 
-        .support {
+        .pay {
             position: fixed;
             left: 50%;
             transform: translateX(-50%);
-            bottom: calc(env(safe-area-inset-bottom) + 22px);
+            bottom: calc(env(safe-area-inset-bottom) + 20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            font-family: "Apple SD Gothic Neo", -apple-system, "Pretendard", "Noto Sans KR", sans-serif;
+        }
 
+        .support {
             padding: 15px 30px;
             border-radius: 22px;
             border: 1px solid rgba(255, 255, 255, 0.55);
             background: linear-gradient(135deg, #F7DE8C 0%, #F4AC80 100%);
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
 
-            font-family: "Apple SD Gothic Neo", -apple-system, "Pretendard", "Noto Sans KR", sans-serif;
+            font: inherit;
             font-size: 17px;
             font-weight: 800;
             letter-spacing: -0.2px;
@@ -70,9 +77,38 @@
             transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
         .support:active {
-            transform: translateX(-50%) translateY(2px) scale(0.98);
+            transform: translateY(2px) scale(0.98);
             box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
         }
+
+        /* 토스가 안 열리는 기기(미설치·PC)를 위한 계좌 안내 겸 복사 버튼 */
+        .acct {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.13);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+
+            font: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            color: #F2E7DB;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .acct .tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.22);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .acct:active { transform: scale(0.98); }
     </style>
 </head>
 <body>
@@ -82,8 +118,39 @@
         <img src="./images/p2.jpg" alt="팜플렛 2페이지">
     </div>
 
-    <!-- 토스 송금 딥링크 (QR과 동일). 토스 미설치·PC에서는 QR 이미지로: ./images/support.png -->
-    <a class="support" href="supertoss://send?amount=0&amp;bank=KB%EA%B5%AD%EB%AF%BC%EC%9D%80%ED%96%89&amp;accountNo=39440204051224&amp;origin=qr">🎂 뒷풀이 후원하기</a>
+    <div class="pay">
+        <!-- 토스 송금 딥링크 (QR과 동일). 안 열리는 기기는 아래 계좌 안내로 -->
+        <a class="support" href="supertoss://send?amount=0&amp;bank=KB%EA%B5%AD%EB%AF%BC%EC%9D%80%ED%96%89&amp;accountNo=39440204051224&amp;origin=qr">🎂 뒷풀이 후원하기</a>
+        <button class="acct" type="button">KB국민은행 394402-04-051224<span class="tag">복사</span></button>
+    </div>
+
+    <script>
+        const ACCOUNT = '39440204051224';
+        const acct = document.querySelector('.acct');
+        const tag = acct.querySelector('.tag');
+
+        async function copyAccount() {
+            try {
+                await navigator.clipboard.writeText(ACCOUNT);
+            } catch {
+                // 클립보드 API가 막힌 인앱 브라우저용 폴백
+                const t = document.createElement('textarea');
+                t.value = ACCOUNT;
+                t.style.cssText = 'position:fixed;opacity:0';
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                t.remove();
+            }
+            tag.textContent = '복사됨 ✓';
+            clearTimeout(copyAccount.timer);
+            copyAccount.timer = setTimeout(() => { tag.textContent = '복사'; }, 2000);
+        }
+
+        acct.addEventListener('click', copyAccount);
+        // 토스가 안 열려도 계좌번호는 이미 클립보드에 있도록
+        document.querySelector('.support').addEventListener('click', copyAccount);
+    </script>
 
 </body>
 </html>
